@@ -1,0 +1,8 @@
+FROM node:22-slim
+WORKDIR /app
+COPY . .
+ARG BACKEND_URL=http://backend:3001
+ENV BACKEND_URL=$BACKEND_URL NEXT_TELEMETRY_DISABLED=1
+RUN npm ci && npm run build -w @twiggy/web
+USER node
+CMD ["npm", "run", "start", "-w", "@twiggy/web"]

@@ -1,0 +1,27 @@
+{
+  "version": "7",
+  "dialect": "postgresql",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "7",
+      "when": 1798199281485,
+      "tag": "0000_famous_leopardon",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798199495348,
+      "tag": "0001_typical_sentinels",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798227379523,
+      "tag": "0002_oval_wolf_cub",
+      "breakpoints": true
+    }
+  ]
+}

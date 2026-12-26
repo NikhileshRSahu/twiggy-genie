@@ -1,0 +1,2 @@
+# Keep the supplied dataset byte-identical (the CSV files use CRLF).
+dataset/original/** -text
