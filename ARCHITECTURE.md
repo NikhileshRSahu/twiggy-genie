@@ -30,6 +30,62 @@ flowchart LR
 - `agent` imports neither `domain` nor `database`. It reaches commerce only through MCP (lint-enforced).
 - User identity comes from the verified session or token, never from tool arguments or model output.
 
+## Data model
+
+```mermaid
+erDiagram
+  USERS ||--o{ ACCESS_TOKENS : has
+  USERS ||--o{ ORDERS : places
+  RESTAURANTS ||--o{ DISHES : serves
+  USERS {
+    uuid id PK
+    text account
+    text email
+    text password_hash
+    text address
+    text diet
+    text[] allergens
+    text city
+    integer budget
+    jsonb state
+  }
+  ACCESS_TOKENS {
+    text hash PK
+    text kind
+    uuid user_id FK
+    timestamp expires_at
+  }
+  ORDERS {
+    uuid id PK
+    uuid user_id FK
+    text preview_hash UK
+    integer total
+    jsonb items
+    text status
+    jsonb events
+  }
+  RESTAURANTS {
+    text id PK
+    text city
+    text cuisine
+    double lat
+    double lng
+    text open_hours
+  }
+  DISHES {
+    text id PK
+    text restaurant_id FK
+    text veg_type
+    boolean jain_friendly
+    integer spice_level
+    text[] allergens
+    integer price_paise
+  }
+```
+
+`users.state` stores the current cart and pending preview; `orders.items` is an immutable order snapshot.
+Catalogue source ids are primary keys so MCP and REST responses remain stable.
+
 ## Decisions
 
 | # | Decision | Reason | Alternative rejected |
@@ -42,6 +98,19 @@ flowchart LR
 | 6 | Restaurant descriptions never sent to the model and omitted from MCP output | Removes the injection channel; pattern filters alone are bypassable | Sanitizing text |
 | 7 | Agent state checkpointed in PostgreSQL, scoped by user id | Memory survives restarts and cannot cross users | In-memory |
 | 8 | Injectable clock; opening hours evaluated in Asia/Kolkata | Overnight hours must be testable | Reading system time directly |
+
+## Trade-offs
+
+- PostgreSQL transactions and row locks serialize cart/order mutations per user; this favors correctness
+  over independent concurrent requests from the same user.
+- The MCP transport is stateless, while cart/order state lives in PostgreSQL. A new MCP client can
+  continue the same user state without server-side MCP sessions.
+- A single Fastify process mounts REST, MCP, and Genie. This keeps deployment simple but couples
+  availability; separate services would improve isolation.
+- The agent checkpoint stores conversation memory by user id. It is durable but not pruned yet.
+- Restaurant descriptions are never sent to the model or MCP output, avoiding prompt-injection text.
+- Evaluation accounts use the documented simulated-user exception to place orders without a browser
+  approval; registered accounts require session-authenticated approval.
 
 ## Safety enforcement
 Diet, allergens, open state and budget are checked in `domain` at search, add to cart,
