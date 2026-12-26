@@ -41,6 +41,16 @@ function ProfileFields({ p }: { p?: any }) {
 }
 
 type Line = { who: 'user' | 'genie' | 'trace'; text: string };
+const traceLabels: Record<string, string> = {
+  view_cart: 'Checking your cart',
+  search_restaurants: 'Looking for a good match',
+  get_menu: 'Checking the menu',
+  add_to_cart: 'Adding it to your cart',
+  preview_order: 'Preparing your order preview',
+  place_order: 'Placing your order',
+  track_order: 'Checking your order status',
+  cancel_order: 'Cancelling your order'
+};
 
 export default function Page() {
   const [token, setToken] = useState(''), [profile, setProfile] = useState<any>(null), [error, setError] = useState('');
@@ -81,8 +91,8 @@ export default function Page() {
       const events = (buffer + value).split('\n\n'); buffer = events.pop()!;
       for (const raw of events) {
         const e = JSON.parse(raw.slice(6));
-        if (e.type === 'tool') add('trace', `Using ${e.name.replaceAll('_', ' ')}`);
-        if (e.type === 'result' && !e.ok) add('trace', `${e.name.replaceAll('_', ' ')} failed: ${e.error}`);
+        if (e.type === 'tool') add('trace', traceLabels[e.name] ?? `Using ${e.name.replaceAll('_', ' ')}`);
+        if (e.type === 'result' && !e.ok) add('trace', `${traceLabels[e.name] ?? e.name.replaceAll('_', ' ')} failed: ${e.error}`);
         if (e.type === 'reply') {
           add('genie', e.text);
           approval = /Reply "yes" (to order|again)|Press Confirm order/.test(e.text);

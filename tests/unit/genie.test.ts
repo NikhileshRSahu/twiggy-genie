@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { createGenie, parseGemini } from '../../packages/agent/genie.ts';
+import { cartReply } from '../../apps/backend/chat.ts';
 
 test('orders only after yes; a changed request withdraws the preview; large orders need two', async () => {
   const placed: any[] = [];
@@ -28,6 +29,14 @@ test('orders only after yes; a changed request withdraws the preview; large orde
       if (originalModel === undefined) delete process.env.MODEL_NAME; else process.env.MODEL_NAME = originalModel;
       if (originalKey === undefined) delete process.env.GOOGLE_API_KEY; else process.env.GOOGLE_API_KEY = originalKey;
     }
+  });
+
+  test('show-cart reply uses the latest server cart snapshot', () => {
+    const cart = { items: [{ quantity: 1, name: 'Chole Bhature (Special)' }], total: 286 };
+    assert.equal(cartReply('show my cart', 'Your cart is empty.', cart),
+      'Your cart: 1 x Chole Bhature (Special). Total ₹286.');
+    assert.equal(cartReply('something spicy under 300', 'This would replace your cart.', cart),
+      'This would replace your cart.');
   });
   await genie('make it two');
   await genie('something nice');

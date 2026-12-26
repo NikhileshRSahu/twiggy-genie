@@ -4,6 +4,14 @@ import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/
 import { parseGemini, parseRules } from '../../packages/agent/genie.ts';
 import { createGraph } from '../../packages/agent/graph.ts';
 
+export function cartReply(message: string, reply: string, cart: any) {
+  const showCart = /^(show|view|what'?s in)( me)?( my| the)? cart[.!?]?$/.test(message.trim().toLowerCase());
+  if (!showCart) return reply;
+  return cart.items.length
+    ? `Your cart: ${cart.items.map((i: any) => `${i.quantity} x ${i.name}`).join(', ')}. Total ₹${cart.total}.`
+    : 'Your cart is empty.';
+}
+
 export async function registerChat(app: FastifyInstance, databaseUrl: string) {
   const sessions = new Map<string, boolean>(), graph = await createGraph(databaseUrl);
   app.addHook('onClose', async () => graph.close());
@@ -29,8 +37,9 @@ export async function registerChat(app: FastifyInstance, databaseUrl: string) {
     };
     try {
       const parse = process.env.GOOGLE_API_KEY && process.env.MODEL_NAME ? parseGemini : parseRules;
-      send('reply', { text: await graph.turn(userId, message, call, parse) });
+      const reply = await graph.turn(userId, message, call, parse);
       const cart: any = await client.callTool({ name: 'view_cart', arguments: {} });
+      send('reply', { text: cartReply(message, reply, cart.structuredContent) });
       send('cart', { cart: cart.structuredContent });
     } catch (e: any) { console.error('genie', e.message); send('reply', { text: 'Something went wrong. Check your cart and orders before retrying.' }); }
     finally { sessions.delete(userId); reply.raw.end(); await client.close(); }
