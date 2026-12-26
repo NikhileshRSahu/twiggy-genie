@@ -34,6 +34,12 @@ Rule-based parser, no LLM, clock fixed at 12:00 IST, default budget Rs 5000 wher
 The rules were written after reading these intents, so this does not measure how unseen requests are handled.
 A pass for a refusal or alternative intent accepts a refusal, a question or a safe preview.
 
+### Live Gemini evaluation
+The live evaluation was run with `gemini-3.1-flash-lite` and the Gemini API key against the same 40 intents.
+29 passed, 6 failed, 5 infeasible in the catalogue; 0 constraint violations.
+The run averaged 8.8 MCP calls and 3604 ms per intent (p95 7805 ms); model cost was not measured.
+The 6 failures were intents 2, 7, 14, 21, 28 and 35; all were vegetarian dinner requests with dairy restrictions.
+
 ## Web chat
     TOKEN_HASH_SECRET=$(openssl rand -hex 32) npm start   # terminal 1, port 3001
     npm run web                                          # terminal 2, http://localhost:3000

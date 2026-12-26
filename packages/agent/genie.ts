@@ -25,11 +25,21 @@ export function parseRules(text: string): Want {
 // Unverified: not run against the live API. Rule-found allergens and limits are never dropped.
 export async function parseGemini(text: string): Promise<Want> {
   const rules = parseRules(text);
-  const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.MODEL_NAME}:generateContent`, {
-    method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GOOGLE_API_KEY! },
-    body: JSON.stringify({ contents: [{ parts: [{ text: `Extract a food request as JSON with optional keys dish, cuisine, restaurant. Request: ${JSON.stringify(text)}` }] }],
-      generationConfig: { responseMimeType: 'application/json' } }) });
-  if (!res.ok) throw new Error(`MODEL_ERROR ${res.status}`);
+  let res: Response | undefined;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    try {
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${process.env.MODEL_NAME}:generateContent`, {
+        method: 'POST', headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GOOGLE_API_KEY! },
+        body: JSON.stringify({ contents: [{ parts: [{ text: `Extract a food request as JSON with optional keys dish, cuisine, restaurant. Request: ${JSON.stringify(text)}` }] }],
+          generationConfig: { responseMimeType: 'application/json' } }) });
+      if (res.ok || ![429, 503].includes(res.status) || attempt === 3) break;
+    } catch (e) {
+      if (attempt === 3) throw e;
+    }
+    const delay = res?.status === 429 ? 65_000 : 1_000 * 2 ** attempt;
+    await new Promise((resolve) => setTimeout(resolve, delay));
+  }
+  if (!res?.ok) throw new Error(`MODEL_ERROR ${res?.status ?? 'NETWORK'}`);
   const m = JSON.parse(((await res.json()) as any).candidates[0].content.parts[0].text);
   const dish = rules.dish ?? (typeof m.dish === 'string' ? m.dish.replace(/[^\w ]/g, '') : undefined);
   return { ...rules, dish, vague: rules.vague && !dish };

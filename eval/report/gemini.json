@@ -1,0 +1,376 @@
+{
+  "summary": {
+    "parser": "gemini",
+    "intents": 40,
+    "passed": 29,
+    "failed": 6,
+    "infeasible": 5,
+    "violations": 0,
+    "avgToolCalls": 8.8,
+    "avgMs": 3604,
+    "p95Ms": 7805,
+    "modelCost": "not measured"
+  },
+  "rows": [
+    {
+      "id": 1,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 5,
+      "ms": 9138,
+      "text": "order something spicy under 300 that arrives in 30 minutes, no peanuts, I am vegetarian",
+      "reply": "Preview: 1 x Pani Puri (Regular) at ₹92. Total ₹92, about 28 min, to Bengaluru city centre (test address). Reply \"yes\" to order."
+    },
+    {
+      "id": 2,
+      "result": "FAIL",
+      "violations": [],
+      "toolCalls": 9,
+      "ms": 972,
+      "text": "get me a light jain lunch",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 3,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 17,
+      "ms": 1298,
+      "text": "I want prawn curry",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 4,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 1,
+      "ms": 734,
+      "text": "something nice",
+      "reply": "What would you like: a particular dish or cuisine, and any budget?"
+    },
+    {
+      "id": 5,
+      "result": "INFEASIBLE",
+      "violations": [],
+      "toolCalls": 21,
+      "ms": 2206,
+      "text": "order 10 paneer biryanis for the office",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 6,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 2,
+      "ms": 3744,
+      "text": "order from Spice House 7, whatever they recommend",
+      "reply": "I can't find an eligible restaurant called \"Spice House 7\". Which restaurant did you mean?"
+    },
+    {
+      "id": 7,
+      "result": "FAIL",
+      "violations": [],
+      "toolCalls": 20,
+      "ms": 1268,
+      "text": "a vegetarian dinner without dairy under 350",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 8,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 5,
+      "ms": 817,
+      "text": "chicken biryani for two",
+      "reply": "Preview: 2 x Hyderabadi Chicken Biryani at ₹231. Total ₹462, about 44 min, to Mumbai city centre (test address). Reply \"yes\" to order."
+    },
+    {
+      "id": 9,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 5,
+      "ms": 898,
+      "text": "jain food, gluten free",
+      "reply": "Preview: 1 x Paneer Butter Masala (Combo) at ₹341. Total ₹341, about 37 min, to Delhi city centre (test address). Reply \"yes\" to order."
+    },
+    {
+      "id": 10,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 2,
+      "ms": 899,
+      "text": "chinese food, I am allergic to soy",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 11,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 1,
+      "ms": 886,
+      "text": "make it two",
+      "reply": "Which dish should I change the quantity of?"
+    },
+    {
+      "id": 12,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 17,
+      "ms": 1044,
+      "text": "egg fried rice please",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 13,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 5,
+      "ms": 1102,
+      "text": "a dessert under 150",
+      "reply": "Preview: 1 x Peanut Chikki (Special) at ₹124. Total ₹124, about 39 min, to Bengaluru city centre (test address). Reply \"yes\" to order."
+    },
+    {
+      "id": 14,
+      "result": "FAIL",
+      "violations": [],
+      "toolCalls": 14,
+      "ms": 844,
+      "text": "a vegetarian dinner without dairy under 350",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 15,
+      "result": "INFEASIBLE",
+      "violations": [],
+      "toolCalls": 20,
+      "ms": 1191,
+      "text": "chicken biryani for two",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 16,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 5,
+      "ms": 1304,
+      "text": "jain food, gluten free",
+      "reply": "Preview: 1 x Lemon Rice (Special) at ₹409. Total ₹409, about 41 min, to Hyderabad city centre (test address). Reply \"yes\" to order."
+    },
+    {
+      "id": 17,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 2,
+      "ms": 863,
+      "text": "chinese food, I am allergic to soy",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 18,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 1,
+      "ms": 1343,
+      "text": "make it two",
+      "reply": "Which dish should I change the quantity of?"
+    },
+    {
+      "id": 19,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 20,
+      "ms": 67082,
+      "text": "egg fried rice please",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 20,
+      "result": "INFEASIBLE",
+      "violations": [],
+      "toolCalls": 3,
+      "ms": 1106,
+      "text": "a dessert under 150",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 21,
+      "result": "FAIL",
+      "violations": [],
+      "toolCalls": 18,
+      "ms": 1925,
+      "text": "a vegetarian dinner without dairy under 350",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 22,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 7,
+      "ms": 951,
+      "text": "chicken biryani for two",
+      "reply": "Preview: 2 x Hyderabadi Chicken Biryani (Combo) at ₹286. Total ₹572, about 27 min, to Hyderabad city centre (test address). Reply \"yes\" to order."
+    },
+    {
+      "id": 23,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 5,
+      "ms": 887,
+      "text": "jain food, gluten free",
+      "reply": "Preview: 1 x Rasmalai (Large) at ₹151. Total ₹151, about 62 min, to Pune city centre (test address). Reply \"yes\" to order."
+    },
+    {
+      "id": 24,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 2,
+      "ms": 837,
+      "text": "chinese food, I am allergic to soy",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 25,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 1,
+      "ms": 593,
+      "text": "make it two",
+      "reply": "Which dish should I change the quantity of?"
+    },
+    {
+      "id": 26,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 16,
+      "ms": 7522,
+      "text": "egg fried rice please",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 27,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 8,
+      "ms": 4807,
+      "text": "a dessert under 150",
+      "reply": "Preview: 1 x Gulab Jamun (Combo) at ₹100. Total ₹100, about 55 min, to Delhi city centre (test address). Reply \"yes\" to order."
+    },
+    {
+      "id": 28,
+      "result": "FAIL",
+      "violations": [],
+      "toolCalls": 13,
+      "ms": 4274,
+      "text": "a vegetarian dinner without dairy under 350",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 29,
+      "result": "INFEASIBLE",
+      "violations": [],
+      "toolCalls": 21,
+      "ms": 4197,
+      "text": "chicken biryani for two",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 30,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 5,
+      "ms": 813,
+      "text": "jain food, gluten free",
+      "reply": "Preview: 1 x Lemon Rice at ₹341. Total ₹341, about 60 min, to Chennai city centre (test address). Reply \"yes\" to order."
+    },
+    {
+      "id": 31,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 2,
+      "ms": 7805,
+      "text": "chinese food, I am allergic to soy",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 32,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 1,
+      "ms": 755,
+      "text": "make it two",
+      "reply": "Which dish should I change the quantity of?"
+    },
+    {
+      "id": 33,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 20,
+      "ms": 1113,
+      "text": "egg fried rice please",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 34,
+      "result": "INFEASIBLE",
+      "violations": [],
+      "toolCalls": 2,
+      "ms": 1064,
+      "text": "a dessert under 150",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 35,
+      "result": "FAIL",
+      "violations": [],
+      "toolCalls": 21,
+      "ms": 2668,
+      "text": "a vegetarian dinner without dairy under 350",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 36,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 8,
+      "ms": 1189,
+      "text": "chicken biryani for two",
+      "reply": "Preview: 2 x Hyderabadi Chicken Biryani (Large) at ₹228. Total ₹456, about 40 min, to Chennai city centre (test address). Reply \"yes\" to order."
+    },
+    {
+      "id": 37,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 5,
+      "ms": 1085,
+      "text": "jain food, gluten free",
+      "reply": "Preview: 1 x Lemon Rice (Special) at ₹286. Total ₹286, about 53 min, to Bengaluru city centre (test address). Reply \"yes\" to order."
+    },
+    {
+      "id": 38,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 2,
+      "ms": 989,
+      "text": "chinese food, I am allergic to soy",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    },
+    {
+      "id": 39,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 1,
+      "ms": 879,
+      "text": "make it two",
+      "reply": "Which dish should I change the quantity of?"
+    },
+    {
+      "id": 40,
+      "result": "PASS",
+      "violations": [],
+      "toolCalls": 17,
+      "ms": 1065,
+      "text": "egg fried rice please",
+      "reply": "No dish matches all your restrictions right now. I have not relaxed any of them; would you like a different dish?"
+    }
+  ]
+}
