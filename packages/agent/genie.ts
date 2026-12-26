@@ -41,7 +41,9 @@ export async function parseGemini(text: string): Promise<Want> {
   }
   if (!res?.ok) throw new Error(`MODEL_ERROR ${res?.status ?? 'NETWORK'}`);
   const m = JSON.parse(((await res.json()) as any).candidates[0].content.parts[0].text);
-  const dish = rules.dish ?? (typeof m.dish === 'string' ? m.dish.replace(/[^\w ]/g, '') : undefined);
+  const modelDish = typeof m.dish === 'string' ? m.dish.replace(/[^\w -]/g, '').trim() : undefined;
+  const genericDish = /^(?:a |an |the )?(?:veg(?:etarian)?|vegan|jain|non[- ]?veg|food|meal|dish|lunch|dinner|breakfast|something|anything)(?: (?:veg(?:etarian)?|vegan|jain|non[- ]?veg|food|meal|dish|lunch|dinner|breakfast|something|anything|spicy))?$/i;
+  const dish = rules.dish ?? (modelDish && !genericDish.test(modelDish) ? modelDish : undefined);
   return { ...rules, dish, vague: rules.vague && !dish };
 }
 
