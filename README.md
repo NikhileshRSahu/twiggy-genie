@@ -10,6 +10,13 @@ Status: MCP server with in-memory storage. See docs/IMPLEMENTATION_STATUS.md.
 
 Run the dataset audit (Node 22, no install needed): `node dataset/audit/audit.mjs`
 
+## Live deployment
+- Web app: https://twiggy-genie-web-kappa.vercel.app
+- Backend: https://twiggy-genie-wine-tau.vercel.app
+- MCP endpoint: https://twiggy-genie-wine-tau.vercel.app/mcp
+- Database: Neon Postgres provisioned through the Vercel Marketplace
+- Worker: Vercel daily cron calls `/api/worker/run`; the Hobby plan limits cron jobs to one run per day
+
 ## Run the MCP server (Node 22.18+)
     npm ci
     npm test
