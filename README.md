@@ -43,10 +43,11 @@ The rules were written after reading these intents, so this does not measure how
 A pass for a refusal or alternative intent accepts a refusal, a question or a safe preview.
 
 ### Live Gemini evaluation
-The live evaluation was run with `gemini-3.1-flash-lite` and the Gemini API key against the same 40 intents.
-29 passed, 6 failed, 5 infeasible in the catalogue; 0 constraint violations.
-The run averaged 8.8 MCP calls and 3604 ms per intent (p95 7805 ms); model cost was not measured.
-The 6 failures were intents 2, 7, 14, 21, 28 and 35; all were vegetarian dinner requests with dairy restrictions.
+The live evaluation was run with `gemini-3.1-flash-lite` against the deployed backend and the same 40 intents.
+35 passed, 0 failed, 5 infeasible in the catalogue; 0 constraint violations.
+The run averaged 7.1 MCP calls and 3766 ms per intent (p95 8952 ms); model cost was not measured.
+The prior failure for “vegetarian dinner without dairy” was caused by the model extracting a generic meal
+phrase as a dish name. The parser now ignores generic meal phrases and the live run passes those intents.
 
 ## Web chat
     TOKEN_HASH_SECRET=$(openssl rand -hex 32) npm start   # terminal 1, port 3001
