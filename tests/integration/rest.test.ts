@@ -22,6 +22,8 @@ test('REST: search, cart edits, order flow, validation, isolation', async () => 
   try {
     const place = (await req('GET', '/api/restaurants?max_price=300')).body.restaurants[0].restaurant_id;
     assert.equal((await req('GET', `/api/restaurants/${place}`)).code, 200);
+    assert.equal((await req('GET', `/api/restaurants/${place}/menu?veg=true&max_price=300`)).code, 200);
+    assert.equal((await req('GET', `/api/restaurants/${place}/menu?veg=false&max_price=300`)).code, 200);
     const dish = (await req('GET', `/api/restaurants/${place}/menu?max_price=300`)).body.dishes[0].dish_id;
     assert.equal((await req('POST', '/api/cart/items', { dish_id: dish, quantity: 1 })).code, 200);
     assert.equal((await req('POST', '/api/cart/items', { dish_id: dish, quantity: 1, price: 1 })).code, 400);

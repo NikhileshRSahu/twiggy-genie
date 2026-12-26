@@ -43,12 +43,14 @@ export async function buildApp(o: { secret: string; databaseUrl: string; now?: (
   const move = (x: any, status: string) => { x.status = status; x.events.push({ status, at: now().toISOString() }); };
   const emptyCart = () => ({ items: new Map<string, number>(), allergens: [] as string[], version: 0 } as any);
 
-  const filters = { max_price: z.number().positive().optional(), min_spice: z.number().int().min(0).max(5).optional(),
+  const filters = { max_price: z.number().positive().optional(), veg: z.boolean().optional(),
+    min_spice: z.number().int().min(0).max(5).optional(),
     exclude_allergens: z.array(z.string()).optional(), max_eta_minutes: z.number().positive().optional() };
   const matches = (u: any, a: any) => { const l = limits(u);
     l.allergens = [...l.allergens, ...(a.exclude_allergens ?? []).map(allergen)];
     l.maxEta = a.max_eta_minutes ?? l.maxEta;
-    return D.filter((d) => d.price <= (a.max_price ?? Infinity) && d.spice_level >= (a.min_spice ?? 0) && eligible(u, d, l))
+    return D.filter((d) => d.price <= (a.max_price ?? Infinity) && d.spice_level >= (a.min_spice ?? 0)
+      && (a.veg === undefined || (a.veg ? d.veg_type === 'veg' : d.veg_type !== 'veg')) && eligible(u, d, l))
       .map((d) => ({ dish_id: d.id, restaurant_id: d.restaurant_id, name: d.name, price: d.price, spice_level: d.spice_level,
         rating: d.rating, allergens: d.allergens, eta_minutes: check(u, [{ dish: d, qty: 1 }], d.restaurant_id, l).eta })); };
 

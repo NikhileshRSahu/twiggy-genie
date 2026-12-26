@@ -1,8 +1,10 @@
 import { z } from 'zod';
 
 const NUMBERS = ['max_price', 'min_spice', 'min_rating', 'max_eta_minutes'];
+const BOOLEANS = ['veg'];
 const query = (q: any) => Object.fromEntries(Object.entries(q).map(([k, v]: any) =>
-  [k, NUMBERS.includes(k) ? Number(v) : k === 'exclude_allergens' ? String(v).split(',') : v]));
+  [k, NUMBERS.includes(k) ? Number(v) : BOOLEANS.includes(k) ? String(v).toLowerCase() === 'true'
+    : k === 'exclude_allergens' ? String(v).split(',') : v]));
 
 // REST is a thin adapter over the same operations the MCP tools run.
 export function registerRest(app: any, auth: (req: any) => Promise<any>, ops: (u: any) => Record<string, any>) {

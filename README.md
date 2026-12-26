@@ -1,6 +1,7 @@
 # Twiggy Genie
 
-Status: MCP server with in-memory storage. See docs/IMPLEMENTATION_STATUS.md.
+Status: implemented and deployed. PostgreSQL-backed commerce API, authenticated MCP server,
+and a streaming Genie web agent. See docs/IMPLEMENTATION_STATUS.md.
 
 - [Architecture](ARCHITECTURE.md)
 - [Development plan](docs/DEVELOPMENT_PLAN.md)

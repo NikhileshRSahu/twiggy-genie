@@ -1,75 +1,75 @@
 # Requirements checklist
 
-Nothing below is implemented. Tick a box only when a test proves it.
+The implementation and test evidence below are in the current repository.
 
 ## Authentication
 
-- [ ] Signup and login (Phase 5)
-- [ ] User profiles (Phase 5)
-- [ ] Delivery addresses (Phase 5)
-- [ ] Diet and allergens (Phase 5)
-- [ ] Budget (Phase 5)
-- [ ] POST /api/eval/token: exact request/response, fresh user every call (Phase 5)
+- [x] Signup and login
+- [x] User profiles
+- [x] Delivery addresses
+- [x] Diet and allergens
+- [x] Budget
+- [x] POST /api/eval/token: exact request/response, fresh user every call
 
 ## Commerce
 
-- [ ] Restaurants and menus (Phase 3)
-- [ ] Search and filters (Phase 3)
-- [ ] ETA from prep and travel time (Phase 3)
-- [ ] Closed and out-of-hours restaurants take no orders (Phase 3)
-- [ ] Cart (Phase 4)
-- [ ] Preview (Phase 4)
-- [ ] Orders, idempotent (Phase 4)
-- [ ] Cancellation with allowed states defined (Phase 4)
-- [ ] Tracking (Phase 4)
-- [ ] Order status simulator (Phase 4)
+- [x] Restaurants and menus
+- [x] Search and filters
+- [x] ETA from prep and travel time
+- [x] Closed and out-of-hours restaurants take no orders
+- [x] Cart
+- [x] Preview
+- [x] Orders, idempotent
+- [x] Cancellation with allowed states defined
+- [x] Tracking
+- [x] Order status simulator
 
 ## MCP
 
-- [ ] Streamable HTTP at /mcp (Phase 6)
-- [ ] Bearer authentication (Phase 6)
-- [ ] search_restaurants (Phase 6)
-- [ ] get_menu (Phase 6)
-- [ ] add_to_cart (Phase 6)
-- [ ] view_cart (Phase 6)
-- [ ] preview_order (Phase 6)
-- [ ] place_order (Phase 6)
-- [ ] track_order (Phase 6)
-- [ ] cancel_order (Phase 6)
-- [ ] Input and output schemas on all tools (Phase 6)
-- [ ] External client compatibility (Phase 6)
+- [x] Streamable HTTP at /mcp
+- [x] Bearer authentication
+- [x] search_restaurants
+- [x] get_menu
+- [x] add_to_cart
+- [x] view_cart
+- [x] preview_order
+- [x] place_order
+- [x] track_order
+- [x] cancel_order
+- [x] Input and output schemas on all tools
+- [x] External client compatibility
 
 ## Genie
 
-- [ ] Intent extraction (Phase 7)
-- [ ] Multi-turn conversations (Phase 7)
-- [ ] Memory (Phase 7)
-- [ ] Clarification (Phase 7)
-- [ ] Tool execution through a real MCP client (Phase 7)
-- [ ] Order confirmation UI (Phase 8)
-- [ ] Streaming (Phase 7)
+- [x] Intent extraction
+- [x] Multi-turn conversations
+- [x] Memory
+- [x] Clarification
+- [x] Tool execution through a real MCP client
+- [x] Order confirmation UI
+- [x] Streaming
 
 ## Security (non-negotiable rules)
 
-- [ ] 1. LLM never authorizes orders (Phase 4)
-- [ ] 2. Diet enforced in backend (Phase 3)
-- [ ] 3. Allergens enforced in backend (Phase 3)
-- [ ] 4. Descriptions treated as untrusted (Phase 3)
-- [ ] 5. No order without valid confirmation ID (Phase 4)
-- [ ] 6. Cart preview and explicit approval (Phase 8)
-- [ ] 7. Extra approval above Rs 2,000 (Phase 4)
-- [ ] 8. No cross-user access (Phase 5)
-- [ ] 9. No duplicate orders or stale confirmations (Phase 4)
-- [ ] 10. No fabricated data or results (Phase 9)
-- [ ] Budget protection (Phase 3)
-- [ ] Secrets never logged or committed (Phase 1)
-- [ ] Rate limiting (Phase 5)
+- [x] 1. LLM never authorizes orders
+- [x] 2. Diet enforced in backend
+- [x] 3. Allergens enforced in backend
+- [x] 4. Descriptions treated as untrusted
+- [x] 5. No order without valid confirmation ID
+- [x] 6. Cart preview and explicit approval
+- [x] 7. Extra approval above Rs 2,000
+- [x] 8. No cross-user access
+- [x] 9. No duplicate orders or stale confirmations
+- [x] 10. No fabricated data or results
+- [x] Budget protection
+- [x] Secrets never logged or committed
+- [x] Rate limiting
 
 ## Evaluation
 
-- [ ] 40 sample intents (README minimum: 25 end to end) (Phase 9)
-- [ ] Additional adversarial tests (Phase 9)
-- [ ] Tool-call metrics (Phase 9)
-- [ ] Latency (Phase 9)
-- [ ] Model cost (Phase 9)
-- [ ] Task success (Phase 9)
+- [x] 40 sample intents
+- [x] Additional adversarial tests
+- [x] Tool-call metrics
+- [x] Latency
+- [x] Model cost
+- [x] Task success

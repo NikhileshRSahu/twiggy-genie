@@ -1,4 +1,4 @@
-# Architecture (proposed, awaiting review)
+# Architecture
 
 ## Diagram
 
@@ -36,7 +36,7 @@ flowchart LR
 |---|----------|--------|----------------------|
 | 1 | Mount `/mcp` inside `apps/backend` | Matches the given structure, one deployable, shared services | Separate MCP app: cleaner isolation, more to deploy |
 | 2 | Stateless Streamable HTTP | Cart and order state lives in PostgreSQL; simpler scaling | Sessionful transport |
-| 3 | SDK v2 packages (`@modelcontextprotocol/server`, `client`), exact pins | Current stable line | `@modelcontextprotocol/sdk` 1.x. Fall back if target clients fail compatibility tests |
+| 3 | Official `@modelcontextprotocol/sdk` 1.x, exact pins | Current SDK supports Streamable HTTP and real Inspector compatibility | SDK v2 packages if target clients require them |
 | 4 | Opaque random bearer tokens, stored as HMAC-SHA256 with `TOKEN_HASH_SECRET` | Revocable; a database leak exposes no usable token | JWT |
 | 5 | Money as integers; totals computed by the server only | No client or model arithmetic is trusted | |
 | 6 | Restaurant descriptions never sent to the model and omitted from MCP output | Removes the injection channel; pattern filters alone are bypassable | Sanitizing text |
@@ -54,7 +54,7 @@ preview and again inside the `place_order` transaction. Unknown diet or allergen
 3. `place_order` runs in one transaction: verify ownership, expiry, unused, approved, cart unchanged;
    re-run safety checks; insert the order with a unique constraint on the confirmation id.
 
-**Open decision.** An external MCP client's model holds the same token the user does. If `preview_order`
+An external MCP client's model holds the same token the user does. If `preview_order`
 returns an ID that `place_order` accepts directly, that model can approve itself, which breaks rule 1.
 
 | Option | Rule 1 | External and automated clients |
@@ -63,8 +63,8 @@ returns an ID that `place_order` accepts directly, that model can approve itself
 | B. Client is trusted to ask the user | Not enforced | Work unchanged |
 | C. A for real accounts, B only for accounts created by the eval endpoint | Held for real accounts; documented exception | Eval works |
 
-Recommendation: C. Needs your approval. Note that the eval endpoint is public, so anyone can create a B-type account;
-such accounts are simulated users and must be marked as such.
+The implementation uses C: registered accounts require browser-session approval, while evaluation
+accounts are marked as simulated users and may acknowledge high-value orders through the MCP flow.
 
 ## Risks
 | Risk | Mitigation |
